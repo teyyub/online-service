@@ -72,12 +72,18 @@ jobs:
           echo "${{ secrets.HOST_KEY }}" > private_key
           chmod 600 private_key
 
+      # Debug SSH key
+      - name: Debug SSH Key
+        run: |
+          ssh-keygen -y -f private_key || echo "Invalid private key format"
+
       # Test SSH connection
       - name: Test SSH Connection
         run: |
           ssh -i private_key -p ${{ secrets.HOST_PORT }} \
           -o StrictHostKeyChecking=no \
-          ${{ secrets.HOST_USER }}@${{ secrets.HOST_URL }} echo "SSH connection successful"
+          -v \
+          ${{ secrets.HOST_USER }}@${{ secrets.HOST_URL }}
 
       # Copy docker-compose.yml to Server
       - name: Copy docker-compose.yml to Server
