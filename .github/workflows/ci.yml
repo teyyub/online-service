@@ -79,13 +79,11 @@ jobs:
         run: |
           ssh-keygen -y -f private_key || echo "Invalid private key format"
 
-      # Test SSH connection
       - name: Test SSH Connection
         run: |
-          ssh -i private_key -p ${{ secrets.HOST_PORT }} \
-          -o StrictHostKeyChecking=no \
-          -v \
-          ${{ secrets.HOST_USER }}@${{ secrets.HOST_URL }}
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -v \
+          -p ${{ secrets.HOST_PORT }} ${{ secrets.HOST_USER }}@${{ secrets.HOST_URL }}
+
 
       # Copy docker-compose.yml to Server
       - name: Copy docker-compose.yml to Server
