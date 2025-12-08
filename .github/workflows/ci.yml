@@ -69,7 +69,7 @@ jobs:
       # Write the SSH key to a file
       - name: Write SSH Key
         run: |
-          printf "${{ secrets.HOST_KEY }}" > private_key
+          printf "%s" "${{ secrets.HOST_KEY }}" > private_key
           chmod 600 private_key
 
       # Debug SSH key
