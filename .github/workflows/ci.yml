@@ -74,7 +74,11 @@ jobs:
 
       # Debug SSH connection
       - name: Test SSH Connection
-        run: ssh -i private_key -p ${{ secrets.HOST_PORT }} -o StrictHostKeyChecking=no ${{ secrets.HOST_USER }}@${{ secrets.HOST_URL }} echo "SSH connection successful"
+        run: |
+          ssh -i private_key -p ${{ secrets.HOST_PORT }} \
+          -o StrictHostKeyChecking=no \
+          -o PreferredAuthentications=publickey \
+          ${{ secrets.HOST_USER }}@${{ secrets.HOST_URL }} echo "SSH connection successful"
 
       # Add server's SSH host key to known_hosts
       - name: Add server to known_hosts
