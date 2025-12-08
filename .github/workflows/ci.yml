@@ -10,7 +10,7 @@ on:
 
 jobs:
   build-and-deploy:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted]
     permissions:
       packages: write
       contents: read
@@ -68,24 +68,14 @@ jobs:
 
       - name: Write SSH Key
         run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.HOST_KEY }}" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
+          mkdir -p $HOME/.ssh
+          echo "${{ secrets.HOST_KEY }}" > $HOME/.ssh/deploy_key
+          chmod 600 $HOME/.ssh/deploy_key
 
-      # Debug SSH key
-      - name: Debug SSH Key
-        run: |
-          ssh-keygen -y -f private_key || echo "Invalid private key format"
-
-      - name: Test SSH Connection
-        run: |
-          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -v \
-          -p ${{ secrets.HOST_PORT }} ${{ secrets.HOST_USER }}@${{ secrets.HOST_URL }}
-
-
+ 
       # Copy docker-compose.yml to Server
       - name: Copy docker-compose.yml to Server
-        run: scp -i private_key -P ${{ secrets.HOST_PORT }} docker-compose.yml ${{ secrets.HOST_USER }}@${{ secrets.HOST_URL }}:~/workspace/hafiz/backend/
+        run: scp -i $HOME/.ssh/private_key -P ${{ secrets.HOST_PORT }} -o StrictHostKeyChecking=no docker-compose.yml ${{ secrets.HOST_USER }}@${{ secrets.HOST_URL }}:~/workspace/hafiz/backend/
 
       # Deploy to server
       - name: Deploy to Server
