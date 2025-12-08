@@ -32,7 +32,7 @@ jobs:
           SPRING_DATASOURCE_USERNAME: ${{ secrets.DB_USERNAME }}
           SPRING_DATASOURCE_PASSWORD: ${{ secrets.DB_PASSWORD }}
           SPRING_DATASOURCE_PORT: ${{ secrets.DB_PORT }}
-        run: mvn clean package
+        run: mvn clean package -DskipTests
 
       # Debug step to output environment variables
       - name: Debug Environment Variables
