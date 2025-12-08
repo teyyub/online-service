@@ -72,6 +72,10 @@ jobs:
           echo "${{ secrets.HOST_KEY }}" > private_key
           chmod 600 private_key
 
+      # Add server's SSH host key to known_hosts
+      - name: Add server to known_hosts
+        run: ssh-keyscan -p ${{ secrets.HOST_PORT }} ${{ secrets.HOST_URL }} >> ~/.ssh/known_hosts
+
       # Copy docker-compose.yml to Server
       - name: Copy docker-compose.yml to Server
         run: scp -i private_key -P ${{ secrets.HOST_PORT }} docker-compose.yml ${{ secrets.HOST_USER }}@${{ secrets.HOST_URL }}:~/workspace/hafiz/backend/
