@@ -67,6 +67,9 @@ jobs:
         run: docker push ghcr.io/${{ github.repository_owner }}/hafiz-service:latest
 
       # Deploy to server
+      - name: Copy docker-compose.yml to Server
+        run: scp -i ${{ secrets.HOST_KEY }} -P ${{ secrets.HOST_PORT }} docker-compose.yml ${{ secrets.HOST_USER }}@${{ secrets.HOST_UEL }}:~/workspace/hafiz/backend/
+
       - name: Deploy to Server
         uses: appleboy/ssh-action@v0.1.8
         with:
@@ -75,12 +78,11 @@ jobs:
           key: ${{ secrets.HOST_KEY }}
           port: ${{ secrets.HOST_PORT }}
           script: |
-            cd ~/workspace/hafiz/backend
-            echo "SPRING_PROFILES_ACTIVE=prod" > .env
-            echo "SPRING_DATASOURCE_URL=${{ secrets.DB_URL }}" >> .env
-            echo "SPRING_DATASOURCE_USERNAME=${{ secrets.DB_USERNAME }}" >> .env
-            echo "SPRING_DATASOURCE_PASSWORD=${{ secrets.DB_PASSWORD }}" >> .env
-            echo "SPRING_DATASOURCE_PORT=${{ secrets.DB_PORT }}" >> .env
-            docker-compose down || true
-            docker-compose pull
-            docker-compose up -d
+            echo "SPRING_PROFILES_ACTIVE=prod" > ~/workspace/hafiz/backend/.env
+            echo "SPRING_DATASOURCE_URL=${{ secrets.DB_URL }}" >> ~/workspace/hafiz/backend/.env
+            echo "SPRING_DATASOURCE_USERNAME=${{ secrets.DB_USERNAME }}" >> ~/workspace/hafiz/backend/.env
+            echo "SPRING_DATASOURCE_PASSWORD=${{ secrets.DB_PASSWORD }}" >> ~/workspace/hafiz/backend/.env
+            echo "SPRING_DATASOURCE_PORT=${{ secrets.DB_PORT }}" >> ~/workspace/hafiz/backend/.env
+            docker-compose -f ~/workspace/hafiz/backend/docker-compose.yml down || true
+            docker-compose -f ~/workspace/hafiz/backend/docker-compose.yml pull
+            docker-compose -f ~/workspace/hafiz/backend/docker-compose.yml up -d
