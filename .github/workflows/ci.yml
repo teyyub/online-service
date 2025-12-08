@@ -68,7 +68,7 @@ jobs:
 
       # Deploy to server
       - name: Copy docker-compose.yml to Server
-        run: scp -i ${{ secrets.HOST_KEY }} -P ${{ secrets.HOST_PORT }} docker-compose.yml ${{ secrets.HOST_USER }}@${{ secrets.HOST_UEL }}:~/workspace/hafiz/backend/
+        run: scp -i ${{ secrets.HOST_KEY }} -P ${{ secrets.HOST_PORT }} docker-compose.yml ${{ secrets.HOST_USER }}@${{ secrets.HOST_URL }}:~/workspace/hafiz/backend/
 
       - name: Deploy to Server
         uses: appleboy/ssh-action@v0.1.8
