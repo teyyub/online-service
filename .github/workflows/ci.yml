@@ -66,16 +66,23 @@ jobs:
       - name: Push Docker image
         run: docker push ghcr.io/${{ github.repository_owner }}/hafiz-service:latest
 
-      # Deploy to server
-      - name: Copy docker-compose.yml to Server
-        run: scp -i ${{ secrets.HOST_KEY }} -P ${{ secrets.HOST_PORT }} docker-compose.yml ${{ secrets.HOST_USER }}@${{ secrets.HOST_URL }}:~/workspace/hafiz/backend/
+      # Write the SSH key to a file
+      - name: Write SSH Key
+        run: |
+          echo "${{ secrets.HOST_KEY }}" > private_key
+          chmod 600 private_key
 
+      # Copy docker-compose.yml to Server
+      - name: Copy docker-compose.yml to Server
+        run: scp -i private_key -P ${{ secrets.HOST_PORT }} docker-compose.yml ${{ secrets.HOST_USER }}@${{ secrets.HOST_URL }}:~/workspace/hafiz/backend/
+
+      # Deploy to server
       - name: Deploy to Server
         uses: appleboy/ssh-action@v0.1.8
         with:
-          host: ${{ secrets.HOST_UEL }}
+          host: ${{ secrets.HOST_URL }}
           username: ${{ secrets.HOST_USER }}
-          key: ${{ secrets.HOST_KEY }}
+          key: private_key
           port: ${{ secrets.HOST_PORT }}
           script: |
             echo "SPRING_PROFILES_ACTIVE=prod" > ~/workspace/hafiz/backend/.env
