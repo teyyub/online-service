@@ -2,10 +2,9 @@ version: "3.8"
 
 services:
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ghcr.io/teyyub/hafiz-service:latest
+    container_name: hafiz-service
     ports:
-      - "8080:8080"
-    environment:
-      - SPRING_PROFILES_ACTIVE=prod
+      - "8012:8080"
+    env_file:
+      - .env
