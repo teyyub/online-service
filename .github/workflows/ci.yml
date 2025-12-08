@@ -74,7 +74,9 @@ jobs:
 
       # Add server's SSH host key to known_hosts
       - name: Add server to known_hosts
-        run: ssh-keyscan -p ${{ secrets.HOST_PORT }} ${{ secrets.HOST_URL }} >> ~/.ssh/known_hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -p ${{ secrets.HOST_PORT }} ${{ secrets.HOST_URL }} >> ~/.ssh/known_hosts
 
       # Copy docker-compose.yml to Server
       - name: Copy docker-compose.yml to Server
