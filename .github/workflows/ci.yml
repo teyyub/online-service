@@ -69,22 +69,8 @@ jobs:
       # Write the SSH key to a file
       - name: Write SSH Key
         run: |
-          echo "${{ secrets.HOST_KEY }}" | tr -d '\r' > private_key
+          echo "${{ secrets.HOST_KEY }}" > private_key
           chmod 600 private_key
-
-      # Debug SSH connection
-      - name: Test SSH Connection
-        run: |
-          ssh -i private_key -p ${{ secrets.HOST_PORT }} \
-          -o StrictHostKeyChecking=no \
-          -o PreferredAuthentications=publickey \
-          ${{ secrets.HOST_USER }}@${{ secrets.HOST_URL }} echo "SSH connection successful"
-
-      # Add server's SSH host key to known_hosts
-      - name: Add server to known_hosts
-        run: |
-          mkdir -p ~/.ssh
-          ssh-keyscan -p ${{ secrets.HOST_PORT }} ${{ secrets.HOST_URL }} >> ~/.ssh/known_hosts
 
       # Copy docker-compose.yml to Server
       - name: Copy docker-compose.yml to Server
