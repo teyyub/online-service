@@ -66,11 +66,13 @@ jobs:
       - name: Push Docker image
         run: docker push ghcr.io/${{ github.repository_owner }}/hafiz-service:latest
 
-      # Write the SSH key to a file
       - name: Write SSH Key
         run: |
-          printf "%s" "${{ secrets.HOST_KEY }}" > private_key
-          chmod 600 private_key
+          mkdir -p ~/.ssh
+          cat << 'EOF' > ~/.ssh/deploy_key
+           ${{ secrets.HOST_KEY }}
+           EOF
+              chmod 600 ~/.ssh/deploy_key
 
       # Debug SSH key
       - name: Debug SSH Key
