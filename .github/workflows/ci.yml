@@ -69,10 +69,8 @@ jobs:
       - name: Write SSH Key
         run: |
           mkdir -p ~/.ssh
-          cat << 'EOF' > ~/.ssh/deploy_key
-           ${{ secrets.HOST_KEY }}
-           EOF
-              chmod 600 ~/.ssh/deploy_key
+          echo "${{ secrets.HOST_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
 
       # Debug SSH key
       - name: Debug SSH Key
